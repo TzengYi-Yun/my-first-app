@@ -1,0 +1,232 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+
+  /* 🌊 海洋背景 */
+  background: linear-gradient(135deg, #0077b6, #00b4d8, #90e0ef);
+  background-size: 200% 200%;
+  animation: oceanMove 12s ease infinite;
+}
+
+/* 🌊 海浪背景動畫 */
+@keyframes oceanMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   💳 卡片區（重點）
+========================= */
+
+/* ✨ 發光邊框動畫 */
+.card-inner::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 22px;
+  background: linear-gradient(45deg, #00d4ff, #00ffa3, #00d4ff);
+  z-index: -1;
+  filter: blur(12px);
+  opacity: 0.6;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* 卡片外框 */
+.card {
+  width: 320px;
+  height: 420px;
+  perspective: 1000px;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+/* 卡片漂浮動畫 */
+@keyframes floatCard {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* 翻轉核心 */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+/* hover 翻轉 */
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* 正反面 */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+
+  backface-visibility: hidden;
+
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* 背面 */
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* 頭像 */
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #00b4d8;
+  margin-bottom: 10px;
+}
+
+/* 文字 */
+h2 {
+  color: #0077b6;
+  margin: 5px 0;
+}
+
+p {
+  color: #444;
+  margin: 4px 0;
+}
+
+
+/* =========================
+   🌊 海浪層
+========================= */
+
+.wave {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 160px;
+
+  background: rgba(255,255,255,0.2);
+  border-radius: 40%;
+
+  animation: waveMove 12s linear infinite;
+
+  z-index: 0;
+}
+
+.wave:nth-child(2) {
+  animation-duration: 16s;
+  opacity: 0.4;
+}
+
+.wave:nth-child(3) {
+  animation-duration: 20s;
+  opacity: 0.3;
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-25%); }
+  100% { transform: translateX(0); }
+}
+
+/* =========================
+   🚢 作品海
+========================= */
+
+.sea {
+  position: relative;
+  text-align: center;
+  margin-top: -80px;
+  padding-bottom: 120px;
+  z-index: 5;
+}
+
+.title {
+  color: white;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* 船區 */
+.boat-area {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 30px;
+}
+
+/* 紙船 */
+.boat {
+  font-size: 50px;
+  cursor: pointer;
+  color: white;
+
+  animation: boatFloat 5s ease-in-out infinite;
+
+  transition: 0.3s;
+}
+
+.boat:hover {
+  transform: scale(1.2);
+}
+
+@keyframes boatFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+  100% { transform: translateY(0); }
+}
+
+/* =========================
+   📄 彈窗
+========================= */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.6);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+
+  width: 300px;
+
+  text-align: center;
+}
